@@ -81,24 +81,32 @@ class SmartLock(SmartDevice):
     def status_report(self):
         return f"Замок {self.device_name}: {'заблокирован' if self._is_on else 'разблокирован'}"
 
+class SmartHomeHub:
+    def __init__(self):
+        self.devices = []
+
+    def add(self, device):
+        self.devices.append(device)
+
+    def turn_all_off(self):
+        for d in self.devices:
+            d.turn_off()
 
 
 light = SmartLight("Люстра", 80)
 thermo = SmartThermostat("Спальня", 21.5)
 lock = SmartLock("Дверь")
 
+hub = SmartHomeHub()
+hub.add(light)
+hub.add(thermo)
+hub.add(lock)
+
 light.turn_on()
 thermo.turn_on()
+lock.turn_on()
 
-print(light.status_report)
-print(thermo.status_report)
-print(lock.status_report)
+hub.turn_all_off()
 
-light.turn_off()
-thermo.turn_off()
-lock.turn_off()
-
-print("--- после выключения ---")
-print(light.status_report)
-print(thermo.status_report)
-print(lock.status_report)   
+for d in hub.devices:
+    print(d.status_report)
