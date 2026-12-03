@@ -16,3 +16,4 @@ venv/
 .vcode/
 
 .python-version
+*.db
